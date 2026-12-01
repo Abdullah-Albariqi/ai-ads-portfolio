@@ -250,6 +250,12 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding-bottom:100px}
 .studio .card{padding:22px}
 .studio h3{font-size:22px;font-weight:900;margin:8px 0 4px}
 .studio p.d{color:var(--muted);font-size:15px;margin-bottom:14px}
+.ads{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto auto;grid-auto-flow:column;gap:12px 16px;margin-top:16px}
+.ads .card{padding:22px}
+.ads h3{font-size:22px;font-weight:900;margin:8px 0 4px}
+.ads p.d{color:var(--muted);font-size:15px;margin-bottom:14px}
+.ads .arrow{justify-self:center;width:46px;height:46px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:22px;font-weight:700;line-height:1}
+.ads .video-wrap{max-width:360px}
 .frames{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 .frames .f{position:relative;aspect-ratio:1/1;border-radius:12px;overflow:hidden;background:var(--bg-soft);border:1px solid var(--line);cursor:zoom-in}
 .frames .f img{width:100%;height:100%;object-fit:cover}
@@ -280,6 +286,7 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding-bottom:100px}
 
 @media (max-width:900px){
   .stats{grid-template-columns:repeat(2,1fr)}
+  .ads{grid-template-columns:1fr;grid-auto-flow:row;grid-template-rows:none}
   .case,.about,.feature,.studio{grid-template-columns:1fr}
   .case .shot{border-inline-start:0;border-top:1px solid var(--line)}
   .feature .shot{border-inline-end:0;border-bottom:1px solid var(--line)}
@@ -350,13 +357,13 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding-bottom:100px}
     </div>
   </article>
 
-  <!-- frames + video -->
-  <div class="studio">
+  <!-- two ads side by side: frames -> video -->
+  <div class="ads">
     <div class="card rv">
       <span class="badge k">Text → Image</span>
-      <h3>الصور اللي ولّدتها</h3>
-      <p class="d">كل مربع مشهد من الستوري بورد، مرتبة بنفس تسلسل السكربت: المشكلة، الحلول اللي فشلت، المختبر، المنتج، ثم النتيجة.</p>
-      <div class="frames" id="frames">
+      <h3>الإعلان الأول: النمل (واقعي)</h3>
+      <p class="d">المشكلة، الحلول اللي فشلت، المختبر، المنتج، ثم النتيجة.</p>
+      <div class="frames">
         <div class="f"><img src="img/frames/01.webp?v=2" alt="المشكلة: طابور نمل في المطبخ" loading="lazy"><span class="num">01</span></div>
         <div class="f"><img src="img/frames/02.webp?v=2" alt="النمل ينتشر على الجدار" loading="lazy"><span class="num">02</span></div>
         <div class="f"><img src="img/frames/03.webp?v=2" alt="النمل حول الأكل" loading="lazy"><span class="num">03</span></div>
@@ -371,11 +378,38 @@ footer{text-align:center;color:var(--muted);font-size:14px;padding-bottom:100px}
         <div class="f"><img src="img/frames/12.webp?v=2" alt="العش من الداخل" loading="lazy"><span class="num">12</span></div>
       </div>
     </div>
+    <div class="arrow" aria-hidden="true">↓</div>
     <div class="card rv">
       <span class="badge">Image → Video</span>
-      <h3>الإعلان النهائي</h3>
+      <h3>فيديو إعلان النمل</h3>
       <p class="d">60 ثانية: الصور بعد التحريك والمونتاج على الصوت.</p>
       <div class="video-wrap"><video src="media/ad.mp4" poster="media/ad-poster.jpg" controls playsinline preload="metadata"></video></div>
+    </div>
+    <div class="card rv">
+      <span class="badge k">Text → Image</span>
+      <h3>الإعلان الثاني: رومين (كرتون 3D)</h3>
+      <p class="d">فروة الراس تحكي قصتها: المشكلة، السبب، ثم الحل.</p>
+      <div class="frames">
+        <div class="f"><img src="img/frames/r01.webp" alt="فروة الراس شخصية القصة" loading="lazy"><span class="num">01</span></div>
+        <div class="f"><img src="img/frames/r02.webp" alt="البطل يحك راسه في الدوام" loading="lazy"><span class="num">02</span></div>
+        <div class="f"><img src="img/frames/r03.webp" alt="الشامبو القوي كشخصية شريرة" loading="lazy"><span class="num">03</span></div>
+        <div class="f"><img src="img/frames/r04.webp" alt="سحب الدهون من الفروة" loading="lazy"><span class="num">04</span></div>
+        <div class="f"><img src="img/frames/r05.webp" alt="الفروة تعوّض الدهون" loading="lazy"><span class="num">05</span></div>
+        <div class="f"><img src="img/frames/r06.webp" alt="العميل وقشرة الشعر" loading="lazy"><span class="num">06</span></div>
+        <div class="f"><img src="img/frames/r07.webp" alt="هرمون DHT" loading="lazy"><span class="num">07</span></div>
+        <div class="f"><img src="img/frames/r08.webp" alt="الهرمون يوصل للبصيلة" loading="lazy"><span class="num">08</span></div>
+        <div class="f"><img src="img/frames/r09.webp" alt="التنظيف اللطيف" loading="lazy"><span class="num">09</span></div>
+        <div class="f"><img src="img/frames/r10.webp" alt="المنتج: شامبو رومين" loading="lazy"><span class="num">10</span></div>
+        <div class="f"><img src="img/frames/r11.webp" alt="إكليل الجبل" loading="lazy"><span class="num">11</span></div>
+        <div class="f"><img src="img/frames/r12.webp" alt="المكونات الطبيعية" loading="lazy"><span class="num">12</span></div>
+      </div>
+    </div>
+    <div class="arrow" aria-hidden="true">↓</div>
+    <div class="card rv">
+      <span class="badge">Image → Video</span>
+      <h3>فيديو إعلان رومين</h3>
+      <p class="d">60 ثانية: الصور بعد التحريك والمونتاج على الصوت.</p>
+      <div class="video-wrap"><video src="media/ad2.mp4" poster="media/ad2-poster.jpg" controls playsinline preload="metadata"></video></div>
     </div>
   </div>
 </section>
@@ -493,6 +527,8 @@ document.querySelectorAll('.shot,.frames .f').forEach(s=>s.onclick=()=>{
 });
 lb.onclick=()=>lb.classList.remove('on');
 document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('on')});
+// only one video plays at a time
+document.addEventListener('play',e=>document.querySelectorAll('video').forEach(v=>{if(v!==e.target)v.pause()}),true);
 // copy email
 document.getElementById('copyMail').onclick=async()=>{
   try{await navigator.clipboard.writeText('ipabdullah2@gmail.com');}catch(e){location.href='mailto:ipabdullah2@gmail.com';return}
